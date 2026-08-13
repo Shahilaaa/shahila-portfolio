@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Shahila S | Data Analyst &amp; Data Science Portfolio</title>
+<meta name="description" content="Portfolio of Shahila S, a Data Analyst and Data Science student specializing in Python, SQL, data visualization, business intelligence, machine learning, and data-driven solutions.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#050505;color:#f2f2f2;font-family:"Outfit",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+@keyframes drift1{0%{transform:translate3d(-6%,4%,0) rotate(0deg) scale(1)}50%{transform:translate3d(10%,-6%,0) rotate(22deg) scale(1.18)}100%{transform:translate3d(-6%,4%,0) rotate(0deg) scale(1)}}
+@keyframes drift2{0%{transform:translate3d(8%,-4%,0) rotate(0deg) scale(1.05)}50%{transform:translate3d(-12%,8%,0) rotate(-18deg) scale(1.25)}100%{transform:translate3d(8%,-4%,0) rotate(0deg) scale(1.05)}}
+@keyframes drift3{0%{transform:translate3d(0,6%,0) scale(1.1)}50%{transform:translate3d(6%,-8%,0) scale(1.3)}100%{transform:translate3d(0,6%,0) scale(1.1)}}
+@keyframes dotfall{0%{transform:translateY(0);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translateY(9px);opacity:0}}
+@keyframes pulse{0%,100%{opacity:.35;transform:scale(1)}50%{opacity:1;transform:scale(1.35)}}
+*{box-sizing:border-box}
+a{color:#e6e6e6;text-decoration:none}
+a:hover{color:#ffffff}
+:focus-visible{outline:2px solid #f2f2f2;outline-offset:3px;border-radius:4px}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes nudge{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(7px);opacity:1}}
+</style>
+</helmet>
+<template id="__bundler_thumbnail" data-bg-color="#050505">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#050505"></rect>
+    <circle cx="600" cy="360" r="230" fill="#1e1e1e"></circle>
+    <text x="600" y="410" text-anchor="middle" font-family="sans-serif" font-size="150" font-weight="300" fill="#f2f2f2">SS</text>
+  </svg>
+</template>
+
+<div style="min-height:100vh">
+
+<header data-header="" style="position:fixed;top:0;left:0;right:0;z-index:60;backdrop-filter:blur(14px);background:rgba(5,5,5,.72);border-bottom:1px solid rgba(255,255,255,.09)">
+  <div style="max-width:1280px;margin:0 auto;padding:16px clamp(20px,4vw,56px);display:flex;align-items:center;justify-content:space-between;gap:24px">
+    <a href="#home" style="font-size:19px;font-weight:600;letter-spacing:-.02em;color:#f2f2f2"><span style="font-weight: normal;">Portfolio</span></a>
+    <nav aria-label="Primary" style="display:{{ navDisplay }};align-items:center;gap:4px">
+      <sc-for list="{{ navItems }}" as="item" hint-placeholder-count="5">
+        <a href="{{ item.href }}" style="{{ item.style }}">{{ item.label }}</a>
+      </sc-for>
+    </nav>
+    <div style="display:flex;align-items:center;gap:10px">
+      <a href="shahila-resume.pdf" download="" style="display:{{ navDisplay }};font-size:13px;font-weight:600;padding:9px 16px;border-radius:999px;background:#f2f2f2;color:#050505" style-hover="background:#c9c9c9">Resume</a>
+      <button type="button" aria-label="Menu" onClick="{{ toggleMenu }}" style="display:{{ burgerDisplay }};width:42px;height:42px;border:1px solid rgba(255,255,255,.16);background:#101010;border-radius:12px;align-items:center;justify-content:center;flex-direction:column;gap:5px;cursor:pointer">
+        <span style="display:block;width:16px;height:1.5px;background:#f2f2f2"></span>
+        <span style="display:block;width:16px;height:1.5px;background:#f2f2f2"></span>
+      </button>
+    </div>
+  </div>
+  <div aria-hidden="true" style="position:absolute;left:0;bottom:-1px;height:1.5px;width:100%;background:transparent"><div data-progress="" style="height:100%;width:0%;background:linear-gradient(90deg,rgba(255,255,255,.25),#fff);transform-origin:0 50%"></div></div>
+  <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="border-top:1px solid rgba(255,255,255,.09);background:#0a0a0a;padding:12px 20px 22px;display:flex;flex-direction:column;gap:2px">
+      <sc-for list="{{ navItems }}" as="item" hint-placeholder-count="5">
+        <a href="{{ item.href }}" onClick="{{ closeMenu }}" style="font-size:22px;font-weight:600;letter-spacing:-.02em;color:#f2f2f2;padding:10px 4px;border-bottom:1px solid rgba(255,255,255,.08)">{{ item.label }}</a>
+      </sc-for>
+      <a href="shahila-resume.pdf" download="" onClick="{{ closeMenu }}" style="margin-top:14px;text-align:center;font-size:14px;font-weight:600;padding:14px;border-radius:999px;background:#f2f2f2;color:#050505">Download Resume</a>
+    </div>
+  </sc-if>
+</header>
+
+<main>
+<section id="home" style="position:relative;overflow:hidden;background:#000;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(110px,16vh,170px) clamp(20px,4vw,56px) clamp(40px,6vh,72px)">
+  <div aria-hidden="true" style="position:absolute;inset:-20%;pointer-events:none">
+    <div style="position:absolute;left:-10%;top:-5%;width:80%;height:80%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.5),rgba(255,255,255,.06) 62%,transparent 75%);filter:blur(70px);animation:drift1 26s ease-in-out infinite;opacity:.5"></div>
+    <div style="position:absolute;right:-14%;top:8%;width:72%;height:78%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.42),rgba(255,255,255,.05) 60%,transparent 74%);filter:blur(90px);animation:drift2 34s ease-in-out infinite;opacity:.42"></div>
+    <div style="position:absolute;left:12%;bottom:-18%;width:86%;height:70%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.34),rgba(255,255,255,.04) 58%,transparent 72%);filter:blur(80px);animation:drift3 30s ease-in-out infinite;opacity:.38"></div>
+    <div style="position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 45%,transparent 30%,rgba(0,0,0,.55) 78%,#000 100%)"></div>
+  </div>
+  <div data-hero="" style="position:relative;width:100%;max-width:1180px;display:flex;flex-direction:column;align-items:center;text-align:center;will-change:transform,opacity">
+    <div style="animation:rise .8s cubic-bezier(.16,1,.3,1) both;display:inline-flex;align-items:center;gap:10px;padding:10px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);backdrop-filter:blur(10px);font-size:14px;color:#eaeaea">
+      <span style="width:7px;height:7px;border-radius:50%;background:#fff;animation:pulse 2.6s ease-in-out infinite;display:block"></span>
+      Turning Data Into Meaningful Insights
+    </div>
+    <h1 style="animation:rise .9s .1s cubic-bezier(.16,1,.3,1) both;margin:clamp(24px,4vh,44px) 0 0;font-size:clamp(46px,11.2vw,178px);line-height:.92;letter-spacing:-.03em;font-weight:200;text-transform:uppercase;color:#fff">Data Analyst</h1>
+    <p style="animation:rise .9s .18s cubic-bezier(.16,1,.3,1) both;margin:clamp(20px,3vh,34px) 0 0;font-size:clamp(15px,1.35vw,19px);line-height:1.6;color:#b4b4b4;max-width:56ch;text-wrap:pretty">Data Analyst transforming raw data into insights, dashboards, and intelligent digital solutions.</p>
+    <div style="animation:rise .9s .26s cubic-bezier(.16,1,.3,1) both;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:clamp(28px,4vh,42px)">
+      <a href="#projects" style="font-size:15px;font-weight:400;padding:15px 32px;border-radius:14px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.05);backdrop-filter:blur(8px);color:#fff;transition:background .3s,border-color .3s,transform .3s" style-hover="background:rgba(255,255,255,.14);border-color:#fff;transform:translateY(-2px)" style-active="transform:translateY(0)">See Projects</a>
+      <a href="shahila-resume.pdf" download="" style="font-size:15px;font-weight:400;padding:15px 32px;border-radius:14px;border:1px solid transparent;color:#b4b4b4;transition:color .3s,border-color .3s" style-hover="color:#fff;border-color:rgba(255,255,255,.18)">Download Resume</a>
+    </div>
+    <div style="animation:rise 1s .42s cubic-bezier(.16,1,.3,1) both;display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(24px,5vw,72px);margin-top:clamp(40px,7vh,84px);color:#6f6f6f">
+      <span style="font-size:clamp(17px,1.7vw,24px);font-weight:300;letter-spacing:-.01em;transition:color .3s" style-hover="color:#f2f2f2">Power BI</span>
+      <span style="font-size:clamp(17px,1.7vw,24px);font-weight:300;letter-spacing:-.01em;transition:color .3s" style-hover="color:#f2f2f2">Tableau</span>
+      <span style="font-size:clamp(17px,1.7vw,24px);font-weight:300;letter-spacing:-.01em;transition:color .3s" style-hover="color:#f2f2f2">Python</span>
+      <span style="font-size:clamp(17px,1.7vw,24px);font-weight:300;letter-spacing:-.01em;transition:color .3s" style-hover="color:#f2f2f2">SQL</span>
+      <span style="font-size:clamp(17px,1.7vw,24px);font-weight:300;letter-spacing:-.01em;transition:color .3s" style-hover="color:#f2f2f2">Looker Studio</span>
+    </div>
+  </div>
+</section>
+
+<div aria-hidden="true" style="border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1);background:#101010;overflow:hidden;padding:18px 0">
+  <div style="{{ marqueeStyle }}">
+    <span style="font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#f2f2f2;padding-right:44px">Data Analytics • Python • SQL • Business Intelligence • Visualization • Machine Learning • Automation •&nbsp;</span>
+    <span style="font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#f2f2f2;padding-right:44px">Data Analytics • Python • SQL • Business Intelligence • Visualization • Machine Learning • Automation •&nbsp;</span>
+  </div>
+</div>
+
+<section id="projects" style="max-width:1280px;margin:0 auto;padding:clamp(72px,12vh,140px) clamp(20px,4vw,56px)">
+  <div data-reveal="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;align-items:end;margin-bottom:clamp(36px,6vw,64px)">
+    <div>
+      <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#7a7a7a;margin:0 0 16px">01 / Projects</p>
+      <h2 style="margin:0;font-size:clamp(34px,5.4vw,68px);line-height:1;letter-spacing:-.04em;font-weight:600">Projects</h2>
+    </div>
+    <p style="margin:0;font-size:16px;line-height:1.6;color:#a6a6a6;max-width:38ch">A collection of analytical, software, and data-driven projects.</p>
+
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:clamp(20px,3vw,32px)">
+
+    <article data-card="" style="position:sticky;top:96px;background:#101010;border:1px solid rgba(255,255,255,.1);border-radius:22px;overflow:hidden;transform-origin:50% 0;will-change:transform,opacity;box-shadow:0 26px 60px -30px rgba(0,0,0,.9)">
+      <div>
+        <div data-par="0.07" style="padding:clamp(28px,3.4vw,52px);display:flex;flex-direction:column;gap:20px;justify-content:center;will-change:transform">
+          <div style="display:flex;align-items:baseline;gap:14px">
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#c9c9c9">01</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#7a7a7a">Data Analytics / Exploratory Data Analysis</span>
+          </div>
+          <h3 style="margin:0;font-size:clamp(26px,3vw,40px);line-height:1.05;letter-spacing:-.035em;font-weight:600">Bank Data Analysis</h3>
+          <p style="margin:0;font-size:15.5px;line-height:1.65;color:#a6a6a6;max-width:48ch;text-wrap:pretty">Performed comprehensive exploratory data analysis on the Bank Marketing dataset to identify customer patterns, demographics, contact behavior, and factors influencing term-deposit subscriptions.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;padding:6px 11px;border-radius:999px;background:#1c1c1c;color:#a6a6a6">Python</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;padding:6px 11px;border-radius:999px;background:#1c1c1c;color:#a6a6a6">Pandas</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;padding:6px 11px;border-radius:999px;background:#1c1c1c;color:#a6a6a6">NumPy</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;padding:6px 11px;border-radius:999px;background:#1c1c1c;color:#a6a6a6">Matplotlib</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;padding:6px 11px;border-radius:999px;background:#1c1c1c;color:#a6a6a6">Data Analysis</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;padding:6px 11px;border-radius:999px;background:#1c1c1c;color:#a6a6a6">Data Visualization</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:6px">
+            <button type="button" onClick="{{ openBank }}" style="font-family:inherit;cursor:pointer;font-size:13.5px;font-weight:600;padding:12px 22px;border-radius:999px;border:none;background:#f2f2f2;color:#050505;transition:background .25s" style-hover="background:#c9c9c9">View Project</button>
+            <a href="https://github.com/Shahilaaa" target="_blank" rel="noopener" style="font-size:13.5px;font-weight:600;padding:12px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.2);color:#f2f2f2;transition:border-color .25s" style-hover="border-color:#f2f2f2">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article data-card="" style="position:sticky;top:112px;background:#101010;border:1px solid rgba(255,255,255,.1);border-radius:22px;overflow:hidden;transform-origin:50% 0;will-change:transform,opacity;box-shadow:0 26px 60px -30px rgba(0,0,0,.9)">
+      <div>
+        <div data-par="0.07" style="padding:clamp(28px,3.4vw,52px);display:flex;flex-direction:column;gap:20px;justify-content:center;will-change:transform">
+          <div style="display:flex;align-items:baseline;gap:14px">
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#c9c9c9">02</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#7a7a7a">Data Visualization / Tableau</span>
+          </div>
+          <h3 style="margin:0;font-size:clamp(26px,3vw,40px);line-height:1.05;letter-spacing:-.035em;font-weight:600">Colorectal Cancer Risk Analysis Dashboard</h3>
+          <p style="margin:0;font-size:15.5px;line-height:1.65;color:#a6a6a6;max-width:48ch;text-wrap:pretty">Built an interactive Tableau dashboard to analyze colorectal cancer prevalence using demographic, lifestyle, screening, and patient-related data — with interactive filters, tooltips, and reference lines supporting risk pattern analysis.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;padding:6px 11px;border-radius:999px;background:#1c1c1c;color:#a6a6a6">Tableau</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;padding:6px 11px;border-radius:999px;background:#1c1c1c;color:#a6a6a6">Data Visualization</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;padding:6px 11px;border-radius:999px;background:#1c1c1c;color:#a6a6a6">EDA</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;padding:6px 11px;border-radius:999px;background:#1c1c1c;color:#a6a6a6">Data Analysis</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:6px">
+            <button type="button" onClick="{{ openCancer }}" style="font-family:inherit;cursor:pointer;font-size:13.5px;font-weight:600;padding:12px 22px;border-radius:999px;border:none;background:#f2f2f2;color:#050505;transition:background .25s" style-hover="background:#c9c9c9">View Project</button>
+            <a href="https://github.com/Shahilaaa" target="_blank" rel="noopener" style="font-size:13.5px;font-weight:600;padding:12px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.2);color:#f2f2f2;transition:border-color .25s" style-hover="border-color:#f2f2f2">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article data-card="" style="position:sticky;top:128px;background:#101010;border:1px solid rgba(255,255,255,.1);border-radius:22px;overflow:hidden;transform-origin:50% 0;will-change:transform,opacity;box-shadow:0 26px 60px -30px rgba(0,0,0,.9)">
+      <div>
+        <div data-par="0.07" style="padding:clamp(28px,3.4vw,52px);display:flex;flex-direction:column;gap:20px;justify-content:center;will-change:transform">
+          <div style="display:flex;align-items:baseline;gap:14px">
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#c9c9c9">03</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#7a7a7a">Web Application / Data &amp; Software</span>
+          </div>
+          <h3 style="margin:0;font-size:clamp(26px,3vw,40px);line-height:1.05;letter-spacing:-.035em;font-weight:600">JobMate</h3>
+          <p style="margin:0;font-size:15.5px;line-height:1.65;color:#a6a6a6;max-width:48ch;text-wrap:pretty">JobMate is a web-based job portal developed using Django and PostgreSQL that connects job seekers and employers through a centralized platform.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;padding:6px 11px;border-radius:999px;background:#1c1c1c;color:#a6a6a6">Python</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;padding:6px 11px;border-radius:999px;background:#1c1c1c;color:#a6a6a6">Django</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;padding:6px 11px;border-radius:999px;background:#1c1c1c;color:#a6a6a6">PostgreSQL</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;padding:6px 11px;border-radius:999px;background:#1c1c1c;color:#a6a6a6">HTML</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;padding:6px 11px;border-radius:999px;background:#1c1c1c;color:#a6a6a6">CSS</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;padding:6px 11px;border-radius:999px;background:#1c1c1c;color:#a6a6a6">JavaScript</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:6px">
+            <button type="button" onClick="{{ openJobmate }}" style="font-family:inherit;cursor:pointer;font-size:13.5px;font-weight:600;padding:12px 22px;border-radius:999px;border:none;background:#f2f2f2;color:#050505;transition:background .25s" style-hover="background:#c9c9c9">View Project</button>
+            <a href="https://github.com/Shahilaaa" target="_blank" rel="noopener" style="font-size:13.5px;font-weight:600;padding:12px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.2);color:#f2f2f2;transition:border-color .25s" style-hover="border-color:#f2f2f2">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article data-card="" style="position:sticky;top:144px;background:#101010;border:1px solid rgba(255,255,255,.1);border-radius:22px;overflow:hidden;transform-origin:50% 0;will-change:transform,opacity;box-shadow:0 26px 60px -30px rgba(0,0,0,.9)">
+      <div>
+        <div data-par="0.07" style="padding:clamp(28px,3.4vw,52px);display:flex;flex-direction:column;gap:20px;justify-content:center;will-change:transform">
+          <div style="display:flex;align-items:baseline;gap:14px">
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#c9c9c9">04</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#7a7a7a">Mobile Application</span>
+          </div>
+          <h3 style="margin:0;font-size:clamp(26px,3vw,40px);line-height:1.05;letter-spacing:-.035em;font-weight:600">JobMate Mobile App</h3>
+          <p style="margin:0;font-size:15.5px;line-height:1.65;color:#a6a6a6;max-width:48ch;text-wrap:pretty">A mobile recruitment platform developed using Flutter, Django REST Framework, and PostgreSQL for job seekers, employers, and administrators.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;padding:6px 11px;border-radius:999px;background:#1c1c1c;color:#a6a6a6">Flutter</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;padding:6px 11px;border-radius:999px;background:#1c1c1c;color:#a6a6a6">Django REST Framework</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;padding:6px 11px;border-radius:999px;background:#1c1c1c;color:#a6a6a6">PostgreSQL</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:6px">
+            <button type="button" onClick="{{ openMobile }}" style="font-family:inherit;cursor:pointer;font-size:13.5px;font-weight:600;padding:12px 22px;border-radius:999px;border:none;background:#f2f2f2;color:#050505;transition:background .25s" style-hover="background:#c9c9c9">View Project</button>
+            <a href="https://github.com/Shahilaaa" target="_blank" rel="noopener" style="font-size:13.5px;font-weight:600;padding:12px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.2);color:#f2f2f2;transition:border-color .25s" style-hover="border-color:#f2f2f2">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section id="experience" style="background:#0d0d0d;color:#f2f2f2">
+  <div style="max-width:1280px;margin:0 auto;padding:clamp(72px,12vh,140px) clamp(20px,4vw,56px)">
+    <p data-reveal="" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#7a7a7a;margin:0 0 16px">02 / Experience</p>
+    <h2 data-par="0.05" style="margin:0 0 clamp(40px,6vw,72px);font-size:clamp(34px,5.4vw,68px);line-height:1;letter-spacing:-.04em;font-weight:600">Experience</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(28px,5vw,72px);border-top:1px solid rgba(255,255,255,.14);padding-top:clamp(28px,4vw,48px)">
+      <div data-reveal="">
+        <h3 style="margin:0 0 10px;font-size:clamp(24px,2.6vw,34px);letter-spacing:-.03em;font-weight:600">Data Analyst Intern</h3>
+        <p style="margin:0 0 6px;font-size:17px;color:#c9c9c9;font-weight:500">Webandcrafts</p>
+        <p style="margin:0 0 22px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#7a7a7a">April 2026 — July 2026</p>
+        <p style="margin:0;font-size:15.5px;line-height:1.7;color:#a0a0a0;max-width:40ch;text-wrap:pretty">Contributed to client projects involving marketing analytics, business intelligence, and data automation.</p>
+      </div>
+      <ul data-reveal="" style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px">
+        <li style="display:flex;gap:16px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08);transition:padding-left .35s,color .35s;color:#e4e4e8" style-hover="padding-left:10px;color:#fff"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#c9c9c9;padding-top:3px">01</span><span style="font-size:15.5px;line-height:1.5">Built and maintained ETL data pipelines</span></li>
+        <li style="display:flex;gap:16px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08);transition:padding-left .35s,color .35s;color:#e4e4e8" style-hover="padding-left:10px;color:#fff"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#c9c9c9;padding-top:3px">02</span><span style="font-size:15.5px;line-height:1.5">Transformed raw data into structured datasets</span></li>
+        <li style="display:flex;gap:16px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08);transition:padding-left .35s,color .35s;color:#e4e4e8" style-hover="padding-left:10px;color:#fff"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#c9c9c9;padding-top:3px">03</span><span style="font-size:15.5px;line-height:1.5">Automated data collection using Python and Google Apps Script</span></li>
+        <li style="display:flex;gap:16px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08);transition:padding-left .35s,color .35s;color:#e4e4e8" style-hover="padding-left:10px;color:#fff"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#c9c9c9;padding-top:3px">04</span><span style="font-size:15.5px;line-height:1.5">Developed dashboards and KPI reports</span></li>
+        <li style="display:flex;gap:16px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08);transition:padding-left .35s,color .35s;color:#e4e4e8" style-hover="padding-left:10px;color:#fff"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#c9c9c9;padding-top:3px">05</span><span style="font-size:15.5px;line-height:1.5">Worked with Power BI, Tableau, Looker Studio, and Excel</span></li>
+        <li style="display:flex;gap:16px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08);transition:padding-left .35s,color .35s;color:#e4e4e8" style-hover="padding-left:10px;color:#fff"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#c9c9c9;padding-top:3px">06</span><span style="font-size:15.5px;line-height:1.5">Analyzed campaign performance, ROAS, conversions, and business metrics</span></li>
+        <li style="display:flex;gap:16px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08);transition:padding-left .35s,color .35s;color:#e4e4e8" style-hover="padding-left:10px;color:#fff"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#c9c9c9;padding-top:3px">07</span><span style="font-size:15.5px;line-height:1.5">Performed data cleaning, transformation, validation, and analysis</span></li>
+        <li style="display:flex;gap:16px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08);transition:padding-left .35s,color .35s;color:#e4e4e8" style-hover="padding-left:10px;color:#fff"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#c9c9c9;padding-top:3px">08</span><span style="font-size:15.5px;line-height:1.5">Supported data-driven decision making</span></li>
+        <li style="display:flex;gap:16px;padding:14px 0;transition:padding-left .35s,color .35s;color:#e4e4e8" style-hover="padding-left:10px;color:#fff"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#c9c9c9;padding-top:3px">09</span><span style="font-size:15.5px;line-height:1.5">Improved reporting efficiency through automation</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="about" style="max-width:1280px;margin:0 auto;padding:clamp(72px,12vh,140px) clamp(20px,4vw,56px)">
+  <p data-reveal="" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#7a7a7a;margin:0 0 16px">03 / About</p>
+  <h2 data-par="0.05" style="margin:0 0 clamp(40px,6vw,72px);font-size:clamp(46px,8vw,132px);line-height:.95;letter-spacing:-.035em;font-weight:300">Meet Shahila&nbsp;S</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(28px,4vw,64px);align-items:start">
+    <div data-reveal="" style="border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.1);aspect-ratio:4/5;background:#0e0e0e"><img src="portrait.jpg" alt="Portrait of Shahila S" style="width:100%;height:100%;object-fit:cover;object-position:50% 22%;filter:grayscale(1) contrast(1.08);transition:transform .7s cubic-bezier(.16,1,.3,1),filter .7s" style-hover="transform:scale(1.04);filter:grayscale(0) contrast(1)"></div>
+    <div data-reveal="" style="display:flex;flex-direction:column;gap:26px">
+      <p style="margin:0;font-size:clamp(20px,2.2vw,29px);line-height:1.35;letter-spacing:-.025em;font-weight:500;text-wrap:pretty">A Data Analyst who enjoys turning complex data into clear, useful insights.</p>
+      <p style="margin:0;font-size:16px;line-height:1.7;color:#a6a6a6;max-width:56ch;text-wrap:pretty">My work sits between data analytics and business intelligence: cleaning and validating data, building ETL pipelines, and developing dashboards and KPI reports that support decision making. I work primarily in Python and SQL, with data visualization across Power BI, Tableau, Looker Studio, and Excel.</p>
+      <p style="margin:0;font-size:16px;line-height:1.7;color:#a6a6a6;max-width:56ch;text-wrap:pretty">Alongside analytics,&nbsp;<span style="caret-color: rgb(0, 0, 0); color: #CCCCCC; font-size: medium">I’m specializing</span>&nbsp;machine learning and build software — web and mobile applications using Django, Flutter, and PostgreSQL — and I automate repetitive reporting work wherever it saves time.</p>
+      <div style="border:1px solid rgba(255,255,255,.11);border-radius:16px;background:#101010;padding:24px">
+        <p style="margin:0 0 14px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#7a7a7a">Education</p>
+        <p style="margin:0 0 4px;font-size:18px;font-weight:600;letter-spacing:-.02em">Bachelor of Vocation in Data Science</p>
+        <p style="margin:0;font-size:15px;color:#a6a6a6">St. Thomas College, Thrissur</p>
+        <p style="margin:10px 0 0;font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#7a7a7a">2024 — 2027</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" style="border-top:1px solid rgba(255,255,255,.1)">
+  <div style="max-width:1280px;margin:0 auto;padding:clamp(72px,12vh,140px) clamp(20px,4vw,56px)">
+    <p data-reveal="" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#7a7a7a;margin:0 0 16px">04 / Skills</p>
+    <h2 data-par="0.05" style="margin:0 0 clamp(40px,6vw,72px);font-size:clamp(34px,5.4vw,68px);line-height:1;letter-spacing:-.04em;font-weight:600">Tools &amp; Technologies</h2>
+    <div style="display:flex;flex-direction:column;gap:0">
+      <div data-reveal="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;padding:26px 0;border-top:1px solid rgba(255,255,255,.11)">
+        <h3 style="margin:0;font-size:15px;font-weight:600;letter-spacing:-.01em">Analytics</h3>
+        <div style="grid-column:span 2;display:flex;flex-wrap:wrap;gap:10px">
+          <span style="font-size:14.5px;padding:12px 20px;border-radius:12px;border:1px solid rgba(255,255,255,.09);background:#131313;cursor:default;transition:transform .3s cubic-bezier(.16,1,.3,1),background .3s,color .3s,border-color .3s" style-hover="transform:translateY(-4px);background:#f2f2f2;color:#050505;border-color:#f2f2f2;box-shadow:0 14px 30px -18px rgba(255,255,255,.7)">Power BI</span>
+          <span style="font-size:14.5px;padding:12px 20px;border-radius:12px;border:1px solid rgba(255,255,255,.09);background:#131313;cursor:default;transition:transform .3s cubic-bezier(.16,1,.3,1),background .3s,color .3s,border-color .3s" style-hover="transform:translateY(-4px);background:#f2f2f2;color:#050505;border-color:#f2f2f2;box-shadow:0 14px 30px -18px rgba(255,255,255,.7)">Tableau</span>
+          <span style="font-size:14.5px;padding:12px 20px;border-radius:12px;border:1px solid rgba(255,255,255,.09);background:#131313;cursor:default;transition:transform .3s cubic-bezier(.16,1,.3,1),background .3s,color .3s,border-color .3s" style-hover="transform:translateY(-4px);background:#f2f2f2;color:#050505;border-color:#f2f2f2;box-shadow:0 14px 30px -18px rgba(255,255,255,.7)">Advanced Excel</span>
+          <span style="font-size:14.5px;padding:12px 20px;border-radius:12px;border:1px solid rgba(255,255,255,.09);background:#131313;cursor:default;transition:transform .3s cubic-bezier(.16,1,.3,1),background .3s,color .3s,border-color .3s" style-hover="transform:translateY(-4px);background:#f2f2f2;color:#050505;border-color:#f2f2f2;box-shadow:0 14px 30px -18px rgba(255,255,255,.7)">SPSS</span>
+          <span style="font-size:14.5px;padding:12px 20px;border-radius:12px;border:1px solid rgba(255,255,255,.09);background:#131313;cursor:default;transition:transform .3s cubic-bezier(.16,1,.3,1),background .3s,color .3s,border-color .3s" style-hover="transform:translateY(-4px);background:#f2f2f2;color:#050505;border-color:#f2f2f2;box-shadow:0 14px 30px -18px rgba(255,255,255,.7)">Looker Studio</span>
+        </div>
+      </div>
+      <div data-reveal="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;padding:26px 0;border-top:1px solid rgba(255,255,255,.11)">
+        <h3 style="margin:0;font-size:15px;font-weight:600;letter-spacing:-.01em">Programming</h3>
+        <div style="grid-column:span 2;display:flex;flex-wrap:wrap;gap:10px">
+          <span style="font-size:14.5px;padding:12px 20px;border-radius:12px;border:1px solid rgba(255,255,255,.09);background:#131313;cursor:default;transition:transform .3s cubic-bezier(.16,1,.3,1),background .3s,color .3s,border-color .3s" style-hover="transform:translateY(-4px);background:#f2f2f2;color:#050505;border-color:#f2f2f2;box-shadow:0 14px 30px -18px rgba(255,255,255,.7)">Python</span>
+          <span style="font-size:14.5px;padding:12px 20px;border-radius:12px;border:1px solid rgba(255,255,255,.09);background:#131313;cursor:default;transition:transform .3s cubic-bezier(.16,1,.3,1),background .3s,color .3s,border-color .3s" style-hover="transform:translateY(-4px);background:#f2f2f2;color:#050505;border-color:#f2f2f2;box-shadow:0 14px 30px -18px rgba(255,255,255,.7)">SQL</span>
+          <span style="font-size:14.5px;padding:12px 20px;border-radius:12px;border:1px solid rgba(255,255,255,.09);background:#131313;cursor:default;transition:transform .3s cubic-bezier(.16,1,.3,1),background .3s,color .3s,border-color .3s" style-hover="transform:translateY(-4px);background:#f2f2f2;color:#050505;border-color:#f2f2f2;box-shadow:0 14px 30px -18px rgba(255,255,255,.7)">R</span>
+          <span style="font-size:14.5px;padding:12px 20px;border-radius:12px;border:1px solid rgba(255,255,255,.09);background:#131313;cursor:default;transition:transform .3s cubic-bezier(.16,1,.3,1),background .3s,color .3s,border-color .3s" style-hover="transform:translateY(-4px);background:#f2f2f2;color:#050505;border-color:#f2f2f2;box-shadow:0 14px 30px -18px rgba(255,255,255,.7)">Java</span>
+          <span style="font-size:14.5px;padding:12px 20px;border-radius:12px;border:1px solid rgba(255,255,255,.09);background:#131313;cursor:default;transition:transform .3s cubic-bezier(.16,1,.3,1),background .3s,color .3s,border-color .3s" style-hover="transform:translateY(-4px);background:#f2f2f2;color:#050505;border-color:#f2f2f2;box-shadow:0 14px 30px -18px rgba(255,255,255,.7)">HTML</span>
+          <span style="font-size:14.5px;padding:12px 20px;border-radius:12px;border:1px solid rgba(255,255,255,.09);background:#131313;cursor:default;transition:transform .3s cubic-bezier(.16,1,.3,1),background .3s,color .3s,border-color .3s" style-hover="transform:translateY(-4px);background:#f2f2f2;color:#050505;border-color:#f2f2f2;box-shadow:0 14px 30px -18px rgba(255,255,255,.7)">CSS</span>
+          <span style="font-size:14.5px;padding:12px 20px;border-radius:12px;border:1px solid rgba(255,255,255,.09);background:#131313;cursor:default;transition:transform .3s cubic-bezier(.16,1,.3,1),background .3s,color .3s,border-color .3s" style-hover="transform:translateY(-4px);background:#f2f2f2;color:#050505;border-color:#f2f2f2;box-shadow:0 14px 30px -18px rgba(255,255,255,.7)">JavaScript</span>
+        </div>
+      </div>
+      <div data-reveal="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;padding:26px 0;border-top:1px solid rgba(255,255,255,.11)">
+        <h3 style="margin:0;font-size:15px;font-weight:600;letter-spacing:-.01em">Data &amp; Databases</h3>
+        <div style="grid-column:span 2;display:flex;flex-wrap:wrap;gap:10px">
+          <span style="font-size:14.5px;padding:12px 20px;border-radius:12px;border:1px solid rgba(255,255,255,.09);background:#131313;cursor:default;transition:transform .3s cubic-bezier(.16,1,.3,1),background .3s,color .3s,border-color .3s" style-hover="transform:translateY(-4px);background:#f2f2f2;color:#050505;border-color:#f2f2f2;box-shadow:0 14px 30px -18px rgba(255,255,255,.7)">MySQL</span>
+          <span style="font-size:14.5px;padding:12px 20px;border-radius:12px;border:1px solid rgba(255,255,255,.09);background:#131313;cursor:default;transition:transform .3s cubic-bezier(.16,1,.3,1),background .3s,color .3s,border-color .3s" style-hover="transform:translateY(-4px);background:#f2f2f2;color:#050505;border-color:#f2f2f2;box-shadow:0 14px 30px -18px rgba(255,255,255,.7)">PostgreSQL</span>
+          <span style="font-size:14.5px;padding:12px 20px;border-radius:12px;border:1px solid rgba(255,255,255,.09);background:#131313;cursor:default;transition:transform .3s cubic-bezier(.16,1,.3,1),background .3s,color .3s,border-color .3s" style-hover="transform:translateY(-4px);background:#f2f2f2;color:#050505;border-color:#f2f2f2;box-shadow:0 14px 30px -18px rgba(255,255,255,.7)">MongoDB</span>
+        </div>
+      </div>
+      <div data-reveal="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;padding:26px 0;border-top:1px solid rgba(255,255,255,.11)">
+        <h3 style="margin:0;font-size:15px;font-weight:600;letter-spacing:-.01em">Frameworks &amp; Libraries</h3>
+        <div style="grid-column:span 2;display:flex;flex-wrap:wrap;gap:10px">
+          <span style="font-size:14.5px;padding:12px 20px;border-radius:12px;border:1px solid rgba(255,255,255,.09);background:#131313;cursor:default;transition:transform .3s cubic-bezier(.16,1,.3,1),background .3s,color .3s,border-color .3s" style-hover="transform:translateY(-4px);background:#f2f2f2;color:#050505;border-color:#f2f2f2;box-shadow:0 14px 30px -18px rgba(255,255,255,.7)">Django</span>
+          <span style="font-size:14.5px;padding:12px 20px;border-radius:12px;border:1px solid rgba(255,255,255,.09);background:#131313;cursor:default;transition:transform .3s cubic-bezier(.16,1,.3,1),background .3s,color .3s,border-color .3s" style-hover="transform:translateY(-4px);background:#f2f2f2;color:#050505;border-color:#f2f2f2;box-shadow:0 14px 30px -18px rgba(255,255,255,.7)">Flutter</span>
+          <span style="font-size:14.5px;padding:12px 20px;border-radius:12px;border:1px solid rgba(255,255,255,.09);background:#131313;cursor:default;transition:transform .3s cubic-bezier(.16,1,.3,1),background .3s,color .3s,border-color .3s" style-hover="transform:translateY(-4px);background:#f2f2f2;color:#050505;border-color:#f2f2f2;box-shadow:0 14px 30px -18px rgba(255,255,255,.7)">Pandas</span>
+          <span style="font-size:14.5px;padding:12px 20px;border-radius:12px;border:1px solid rgba(255,255,255,.09);background:#131313;cursor:default;transition:transform .3s cubic-bezier(.16,1,.3,1),background .3s,color .3s,border-color .3s" style-hover="transform:translateY(-4px);background:#f2f2f2;color:#050505;border-color:#f2f2f2;box-shadow:0 14px 30px -18px rgba(255,255,255,.7)">NumPy</span>
+          <span style="font-size:14.5px;padding:12px 20px;border-radius:12px;border:1px solid rgba(255,255,255,.09);background:#131313;cursor:default;transition:transform .3s cubic-bezier(.16,1,.3,1),background .3s,color .3s,border-color .3s" style-hover="transform:translateY(-4px);background:#f2f2f2;color:#050505;border-color:#f2f2f2;box-shadow:0 14px 30px -18px rgba(255,255,255,.7)">Matplotlib</span>
+        </div>
+      </div>
+      <div data-reveal="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;padding:26px 0;border-top:1px solid rgba(255,255,255,.11);border-bottom:1px solid rgba(255,255,255,.11)">
+        <h3 style="margin:0;font-size:15px;font-weight:600;letter-spacing:-.01em">AI &amp; Technology</h3>
+        <div style="grid-column:span 2;display:flex;flex-wrap:wrap;gap:10px">
+          <span style="font-size:14.5px;padding:12px 20px;border-radius:12px;border:1px solid rgba(255,255,255,.09);background:#131313;cursor:default;transition:transform .3s cubic-bezier(.16,1,.3,1),background .3s,color .3s,border-color .3s" style-hover="transform:translateY(-4px);background:#f2f2f2;color:#050505;border-color:#f2f2f2;box-shadow:0 14px 30px -18px rgba(255,255,255,.7)">Machine Learning</span>
+          <span style="font-size:14.5px;padding:12px 20px;border-radius:12px;border:1px solid rgba(255,255,255,.09);background:#131313;cursor:default;transition:transform .3s cubic-bezier(.16,1,.3,1),background .3s,color .3s,border-color .3s" style-hover="transform:translateY(-4px);background:#f2f2f2;color:#050505;border-color:#f2f2f2;box-shadow:0 14px 30px -18px rgba(255,255,255,.7)">AI</span>
+          <span style="font-size:14.5px;padding:12px 20px;border-radius:12px;border:1px solid rgba(255,255,255,.09);background:#131313;cursor:default;transition:transform .3s cubic-bezier(.16,1,.3,1),background .3s,color .3s,border-color .3s" style-hover="transform:translateY(-4px);background:#f2f2f2;color:#050505;border-color:#f2f2f2;box-shadow:0 14px 30px -18px rgba(255,255,255,.7)">NLP</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certifications" style="max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,56px) clamp(72px,12vh,140px)">
+  <p data-reveal="" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#7a7a7a;margin:0 0 16px">05 / Credentials</p>
+  <h2 data-reveal="" style="margin:0 0 clamp(36px,5vw,60px);font-size:clamp(34px,5.4vw,68px);line-height:1;letter-spacing:-.04em;font-weight:600">Certifications</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px">
+    <div data-reveal="" style="background:#101010;border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:30px;display:flex;flex-direction:column;gap:14px;transition:transform .45s cubic-bezier(.16,1,.3,1),box-shadow .45s" style-hover="transform:translateY(-6px);box-shadow:0 22px 50px -30px rgba(0,0,0,.9)">
+      <p style="margin:0;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#7a7a7a">October 2024</p>
+      <h3 style="margin:0;font-size:21px;letter-spacing:-.025em;font-weight:600;line-height:1.2">Data Visualization with Python</h3>
+      <p style="margin:0;font-size:14.5px;line-height:1.65;color:#a6a6a6;text-wrap:pretty">Charts and dashboards with Matplotlib, Seaborn, and Folium — analyzing, visualizing, and communicating data trends for decision making.</p>
+      <a href="#" style="margin-top:auto;font-size:12.5px;font-weight:600;font-family:'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#c9c9c9">Certificate →</a>
+    </div>
+    <div data-reveal="" style="background:#101010;border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:30px;display:flex;flex-direction:column;gap:14px;transition:transform .45s cubic-bezier(.16,1,.3,1),box-shadow .45s" style-hover="transform:translateY(-6px);box-shadow:0 22px 50px -30px rgba(0,0,0,.9)">
+      <p style="margin:0;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#7a7a7a">March 2025</p>
+      <h3 style="margin:0;font-size:21px;letter-spacing:-.025em;font-weight:600;line-height:1.2">NoSQL and DBaaS 101</h3>
+      <p style="margin:0;font-size:14.5px;line-height:1.65;color:#a6a6a6;text-wrap:pretty">NoSQL database types, concepts, and use cases, plus how cloud Database-as-a-Service platforms provision, scale, and manage data.</p>
+      <a href="#" style="margin-top:auto;font-size:12.5px;font-weight:600;font-family:'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#c9c9c9">Certificate →</a>
+    </div>
+    <div data-reveal="" style="background:#101010;border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:30px;display:flex;flex-direction:column;gap:14px;transition:transform .45s cubic-bezier(.16,1,.3,1),box-shadow .45s" style-hover="transform:translateY(-6px);box-shadow:0 22px 50px -30px rgba(0,0,0,.9)">
+      <p style="margin:0;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#7a7a7a">April 2025</p>
+      <h3 style="margin:0;font-size:21px;letter-spacing:-.025em;font-weight:600;line-height:1.2">AWS</h3>
+      <p style="margin:0;font-size:14.5px;line-height:1.65;color:#a6a6a6;text-wrap:pretty">Cloud architecture concepts across EC2, S3, IAM, and VPC — deployment models, secure and scalable design, monitoring, and cost optimization.</p>
+      <a href="#" style="margin-top:auto;font-size:12.5px;font-weight:600;font-family:'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#c9c9c9">Certificate →</a>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="background:#0d0d0d;color:#f2f2f2">
+  <div style="max-width:1280px;margin:0 auto;padding:clamp(80px,14vh,160px) clamp(20px,4vw,56px)">
+    <p data-reveal="" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#7a7a7a;margin:0 0 22px">06 / Contact</p>
+    <h2 data-reveal="" style="margin:0 0 30px;font-size:clamp(36px,7vw,92px);line-height:1;letter-spacing:-.045em;font-weight:600;max-width:16ch;text-wrap:balance">Let's build something meaningful with data.</h2>
+    <p data-reveal="" style="margin:0 0 44px;font-size:clamp(15px,1.4vw,18px);line-height:1.65;color:#a0a0a0;max-width:56ch;text-wrap:pretty">I'm open to opportunities where I can apply data analytics, visualization, Python, SQL, and problem-solving to real-world challenges.</p>
+    <div data-reveal="" style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:clamp(48px,8vw,88px)">
+      <a href="mailto:shahilashajahan393@gmail.com" style="font-size:14px;font-weight:600;padding:16px 30px;border-radius:999px;background:#f2f2f2;color:#050505;transition:background .25s,transform .25s" style-hover="background:#101010;color:#050505;transform:translateY(-2px)">Get In Touch</a>
+      <a href="shahila-resume.pdf" download="" style="font-size:14px;font-weight:600;padding:16px 30px;border-radius:999px;border:1px solid rgba(255,255,255,.22);color:#f2f2f2;transition:border-color .25s,transform .25s" style-hover="border-color:#f2f2f2;transform:translateY(-2px)">Download Resume</a>
+    </div>
+    <div data-reveal="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;border-top:1px solid rgba(255,255,255,.14);padding-top:32px">
+      <div>
+        <p style="margin:0 0 8px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#7a7a7a">Email</p>
+        <a href="mailto:shahilashajahan393@gmail.com" style="font-size:17px;color:#f2f2f2;letter-spacing:-.01em" style-hover="color:#c9c9c9">shahilashajahan393@gmail.com</a>
+      </div>
+      <div>
+        <p style="margin:0 0 8px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#7a7a7a">LinkedIn</p>
+        <a href="https://www.linkedin.com/in/shahila-s-548ab4316/" target="_blank" rel="noopener" style="font-size:17px;color:#f2f2f2;letter-spacing:-.01em" style-hover="color:#c9c9c9">linkedin.com/in/shahila-s</a>
+      </div>
+      <div>
+        <p style="margin:0 0 8px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#7a7a7a">GitHub</p>
+        <a href="https://github.com/Shahilaaa" target="_blank" rel="noopener" style="font-size:17px;color:#f2f2f2;letter-spacing:-.01em" style-hover="color:#c9c9c9">github.com/Shahilaaa</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer style="background:#0d0d0d;color:#8f8f8f;border-top:1px solid rgba(255,255,255,.1)">
+  <div style="max-width:1280px;margin:0 auto;padding:28px clamp(20px,4vw,56px);display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between">
+    <span style="font-size:15px;font-weight:600;color:#f2f2f2;letter-spacing:-.02em">Shahila S</span>
+    <div style="display:flex;flex-wrap:wrap;gap:22px">
+      <a href="#" style="font-size:13.5px;color:#7a7a7a" style-hover="color:#f2f2f2">LinkedIn</a>
+      <a href="#" style="font-size:13.5px;color:#7a7a7a" style-hover="color:#f2f2f2">GitHub</a>
+      <a href="mailto:shahilashajahan393@gmail.com" style="font-size:13.5px;color:#7a7a7a" style-hover="color:#f2f2f2">Email</a>
+    </div>
+    <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em">© 2026 Shahila S. All rights reserved.</span>
+  </div>
+</footer>
+
+<button type="button" aria-label="Back to top" onClick="{{ toTop }}" style="{{ topBtnStyle }}">↑</button>
+
+<sc-if value="{{ detail }}" hint-placeholder-val="{{ false }}">
+  <div role="dialog" aria-modal="true" style="position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);display:flex;align-items:flex-start;justify-content:center;padding:clamp(12px,4vh,56px) clamp(12px,4vw,32px);overflow-y:auto;animation:rise .35s ease both" onClick="{{ closeDetail }}">
+    <div onClick="{{ stop }}" style="width:100%;max-width:880px;background:#0b0b0b;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.12)">
+      <div style="position:sticky;top:0;background:rgba(10,10,10,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.1);padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px">
+        <button type="button" onClick="{{ closeDetail }}" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#a6a6a6;background:none;border:none;cursor:pointer;padding:6px 0" style-hover="color:#f2f2f2">← Back to projects</button>
+        <button type="button" aria-label="Close" onClick="{{ closeDetail }}" style="width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:#101010;cursor:pointer;font-size:15px;color:#a6a6a6;line-height:1" style-hover="background:#f2f2f2;color:#050505">×</button>
+      </div>
+      <div style="padding:clamp(26px,4vw,48px)">
+        <p style="margin:0 0 14px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#7a7a7a">{{ detail.num }} — {{ detail.category }}</p>
+        <h2 style="margin:0 0 12px;font-size:clamp(28px,4vw,46px);line-height:1.02;letter-spacing:-.04em;font-weight:600">{{ detail.title }}</h2>
+        <p style="margin:0 0 30px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#7a7a7a">{{ detail.period }}</p>
+        <div style="border-radius:16px;border:1px solid rgba(255,255,255,.1);background:repeating-linear-gradient(135deg,#151515 0 9px,#0e0e0e 9px 18px);aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;margin-bottom:34px">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#7a7a7a;background:#101010;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.1)">{{ detail.shotLabel }}</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:30px">
+          <div style="display:flex;flex-direction:column;gap:26px">
+            <div>
+              <p style="margin:0 0 8px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#7a7a7a">Overview</p>
+              <p style="margin:0;font-size:15.5px;line-height:1.7;color:#d2d2d2;text-wrap:pretty">{{ detail.overview }}</p>
+            </div>
+            <div>
+              <p style="margin:0 0 8px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#7a7a7a">Problem</p>
+              <p style="margin:0;font-size:15.5px;line-height:1.7;color:#d2d2d2;text-wrap:pretty">{{ detail.problem }}</p>
+            </div>
+            <div>
+              <p style="margin:0 0 8px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#7a7a7a">Approach</p>
+              <p style="margin:0;font-size:15.5px;line-height:1.7;color:#d2d2d2;text-wrap:pretty">{{ detail.approach }}</p>
+            </div>
+            <div>
+              <p style="margin:0 0 10px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#7a7a7a">Insights</p>
+              <p style="margin:0;font-size:15.5px;line-height:1.7;color:#d2d2d2;text-wrap:pretty">{{ detail.results }}</p>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:26px">
+            <div>
+              <p style="margin:0 0 10px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#7a7a7a">Key features</p>
+              <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0">
+                <sc-for list="{{ detail.features }}" as="f" hint-placeholder-count="5">
+                  <li style="font-size:15px;line-height:1.5;color:#d2d2d2;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.09)">{{ f }}</li>
+                </sc-for>
+              </ul>
+            </div>
+            <div>
+              <p style="margin:0 0 10px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#7a7a7a">Technologies</p>
+              <div style="display:flex;flex-wrap:wrap;gap:8px">
+                <sc-for list="{{ detail.tech }}" as="t" hint-placeholder-count="4">
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;padding:6px 11px;border-radius:999px;background:#101010;border:1px solid rgba(255,255,255,.11);color:#a6a6a6">{{ t }}</span>
+                </sc-for>
+              </div>
+            </div>
+            <a href="https://github.com/Shahilaaa" target="_blank" rel="noopener" style="align-self:flex-start;font-size:13.5px;font-weight:600;padding:13px 24px;border-radius:999px;background:#f2f2f2;color:#050505;transition:background .25s" style-hover="background:#c9c9c9">View on GitHub</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;marqueeSpeed&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:38,&quot;min&quot;:16,&quot;max&quot;:80,&quot;step&quot;:2,&quot;unit&quot;:&quot;s&quot;,&quot;tsType&quot;:&quot;number&quot;},&quot;revealAnimations&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
+const DETAILS = {
+  bank: {
+    num: "Project 01", category: "Data Analytics / Exploratory Data Analysis",
+    title: "Bank Data Analysis", period: "Aug — Sep 2025",
+    shotLabel: "notebook / chart exports",
+    overview: "Comprehensive exploratory data analysis on the Bank Marketing dataset to extract actionable business insights about who subscribes to a term deposit and why.",
+    problem: "Marketing contact data is wide and noisy: demographics, contact history, and campaign outcomes sit together, and the response class is heavily imbalanced, making naive reading of the data misleading.",
+    approach: "Cleaned, pre-processed, and validated the dataset for analytical accuracy and consistency, then analyzed customer demographics and contact patterns influencing term deposit subscriptions, visualizing feature distributions throughout.",
+    results: "Highlighted the significant class imbalance in customer responses and built clear, intuitive visualizations to communicate the trends and patterns behind subscription behavior.",
+    features: ["Data cleaning and pre-processing", "Data validation for analytical accuracy", "Demographic and contact-pattern analysis", "Feature distribution visualization", "Class imbalance analysis"],
+    tech: ["Python", "Pandas", "NumPy", "Matplotlib", "Data Analysis", "Data Visualization"]
+  },
+  cancer: {
+    num: "Project 02", category: "Data Visualization / Tableau",
+    title: "Colorectal Cancer Risk Analysis Dashboard", period: "Nov — Dec 2025",
+    shotLabel: "tableau dashboard screenshot",
+    overview: "An interactive Tableau dashboard analyzing colorectal cancer prevalence using patient demographics, lifestyle, and screening data.",
+    problem: "Risk-related patient data spans several dimensions — age, family history, previous conditions, and screening outcomes — which is hard to compare across groups in static reports.",
+    approach: "Performed EDA, data cleaning, and validation to ensure accurate insights, then built interactive visualizations with filters, tooltips, and reference lines to compare risk patterns across patient groups and improve dashboard usability.",
+    results: "Identified high-risk groups based on age, family history, previous conditions, and screening outcomes (FOBT, Colonoscopy).",
+    features: ["Interactive filters", "Tooltips", "Reference lines", "Exploratory data analysis", "Data cleaning and validation", "Risk pattern analysis"],
+    tech: ["Tableau", "Data Visualization", "EDA", "Data Analysis"]
+  },
+  jobmate: {
+    num: "Project 03", category: "Web Application / Data & Software",
+    title: "JobMate", period: "Feb — Mar 2026",
+    shotLabel: "web app screenshot",
+    overview: "JobMate is a web-based job portal developed using Django and PostgreSQL that connects job seekers and employers through a centralized platform.",
+    problem: "Job searching and task management are fragmented across platforms, with inefficient communication between seekers and employers.",
+    approach: "Built a centralized Django and PostgreSQL platform covering job search, applications, and hiring management in one recruitment workflow.",
+    results: "Improves efficiency and reduces manual recruitment effort.",
+    features: ["Job search", "Job applications", "Application tracking", "Hiring management", "Centralized recruitment workflow"],
+    tech: ["Python", "Django", "PostgreSQL", "HTML", "CSS", "JavaScript"]
+  },
+  mobile: {
+    num: "Project 04", category: "Mobile Application",
+    title: "JobMate Mobile App", period: "June 2026",
+    shotLabel: "mobile app screens",
+    overview: "A mobile recruitment platform developed using Flutter, Django REST Framework, and PostgreSQL, providing a centralized platform for job seekers, employers, and administrators.",
+    problem: "Smartphones have become the primary medium for job searching and recruitment, and the workflow needs to work end to end on mobile.",
+    approach: "Job seekers register, create profiles, upload resumes, search jobs, apply instantly, and track application status; employers post openings, manage applicants, shortlist candidates, and monitor hiring activity.",
+    results: "A single mobile platform covering the recruitment workflow for all three user roles.",
+    features: ["User registration and profile creation", "Resume upload", "Advanced job search and instant apply", "Application tracking", "Employer job posting and applicant management", "Secure login and role-based access", "Real-time notifications"],
+    tech: ["Flutter", "Django REST Framework", "PostgreSQL"]
+  }
+};
+
+class Component extends DCLogic {
+  state = { active: "home", menuOpen: false, isMobile: false, scrolled: false, detailKey: null };
+
+  componentDidMount() {
+    const mq = window.matchMedia("(max-width: 860px)");
+    this._mq = () => this.setState({ isMobile: mq.matches, menuOpen: false });
+    this._mq();
+    mq.addEventListener("change", this._mq);
+
+    this._onScroll = () => {
+      const s = window.scrollY > 600;
+      if (s !== this.state.scrolled) this.setState({ scrolled: s });
+    };
+    window.addEventListener("scroll", this._onScroll, { passive: true });
+
+    const root = this.el || document;
+    this._reveal = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.style.opacity = "1";
+          e.target.style.transform = "none";
+          this._reveal.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+    document.querySelectorAll("[data-reveal]").forEach((el) => {
+      if (this.props.revealAnimations === false) return;
+      el.style.opacity = "0";
+      el.style.transform = "translateY(28px)";
+      el.style.transition = "opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1)";
+      this._reveal.observe(el);
+    });
+
+    this._spy = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting && e.target.id && e.target.id !== this.state.active) {
+          this.setState({ active: e.target.id });
+        }
+      });
+    }, { threshold: 0.01, rootMargin: "-45% 0px -50% 0px" });
+    ["home", "projects", "experience", "about", "skills", "certifications", "contact"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) this._spy.observe(el);
+    });
+
+    // scroll-linked motion: card stack scaling, parallax, progress bar
+    const cards = Array.from(document.querySelectorAll("[data-card]"));
+    const pars = Array.from(document.querySelectorAll("[data-par]"));
+    const hero = document.querySelector("[data-hero]");
+    const bar = document.querySelector("[data-progress]");
+    const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+    let ticking = false;
+    this._frame = () => {
+      ticking = false;
+      const vh = window.innerHeight;
+      const doc = document.documentElement;
+      if (bar) {
+        const p = clamp(window.scrollY / ((doc.scrollHeight - vh) || 1), 0, 1);
+        bar.style.width = (p * 100).toFixed(2) + "%";
+      }
+      if (hero) {
+        const p = clamp(window.scrollY / vh, 0, 1);
+        hero.style.transform = "translate3d(0," + (p * -90).toFixed(1) + "px,0) scale(" + (1 - p * 0.06).toFixed(3) + ")";
+        hero.style.opacity = String(1 - p * 0.9);
+      }
+      cards.forEach((el, idx) => {
+        const r = el.getBoundingClientRect();
+        const covered = clamp((-r.top + 96 + idx * 16) / (vh * 0.85), 0, 1);
+        const entering = clamp((vh - r.top) / (vh * 0.55), 0, 1);
+        const scale = (1 - covered * 0.09) * (0.965 + entering * 0.035);
+        el.style.transform = "translate3d(0," + ((1 - entering) * 34).toFixed(1) + "px,0) scale(" + scale.toFixed(4) + ")";
+        el.style.opacity = String(clamp(entering * 1.4, 0, 1));
+        el.style.filter = "brightness(" + (1 - covered * 0.4).toFixed(3) + ")";
+      });
+      pars.forEach((el) => {
+        const k = parseFloat(el.getAttribute("data-par")) || 0;
+        const r = el.getBoundingClientRect();
+        const mid = r.top + r.height / 2 - vh / 2;
+        el.style.transform = "translate3d(0," + (-mid * k).toFixed(1) + "px,0)";
+      });
+    };
+    this._raf = () => { if (!ticking) { ticking = true; requestAnimationFrame(this._frame); } };
+    window.addEventListener("scroll", this._raf, { passive: true });
+    window.addEventListener("resize", this._raf);
+    this._frame();
+
+    this._key = (e) => { if (e.key === "Escape") this.setState({ detailKey: null, menuOpen: false }); };
+    window.addEventListener("keydown", this._key);
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener("scroll", this._onScroll);
+    window.removeEventListener("scroll", this._raf);
+    window.removeEventListener("resize", this._raf);
+    window.removeEventListener("keydown", this._key);
+    if (this._reveal) this._reveal.disconnect();
+    if (this._spy) this._spy.disconnect();
+  }
+
+  navStyle(id) {
+    const on = this.state.active === id || (id === "projects" && this.state.active === "projects");
+    return "font-size:13.5px;font-weight:500;padding:8px 14px;border-radius:999px;transition:color .3s,background .3s;color:" +
+      (on ? "#ffffff" : "#8f8f8f") + ";background:" + (on ? "rgba(255,255,255,.1)" : "transparent");
+  }
+
+  renderVals() {
+    const accent = this.props.accentColor || "#c9c9c9";
+    const speed = this.props.marqueeSpeed || 38;
+    const items = [
+      { id: "home", label: "Home" }, { id: "projects", label: "Projects" },
+      { id: "about", label: "About" }, { id: "skills", label: "Skills" },
+      { id: "contact", label: "Contact" }
+    ];
+    return {
+      accent,
+      navItems: items.map((i) => ({ label: i.label, href: "#" + i.id, style: this.navStyle(i.id) })),
+      navDisplay: this.state.isMobile ? "none" : "flex",
+      burgerDisplay: this.state.isMobile ? "flex" : "none",
+      menuOpen: this.state.menuOpen,
+      toggleMenu: () => this.setState((s) => ({ menuOpen: !s.menuOpen })),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      marqueeStyle: "display:flex;width:max-content;animation:marquee " + speed + "s linear infinite",
+      toTop: () => window.scrollTo({ top: 0, behavior: "smooth" }),
+      topBtnStyle: "position:fixed;right:22px;bottom:22px;z-index:70;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:#101010;color:#f2f2f2;font-size:17px;cursor:pointer;box-shadow:0 10px 30px -14px rgba(0,0,0,.9);transition:opacity .4s,transform .4s;opacity:" +
+        (this.state.scrolled ? "1" : "0") + ";pointer-events:" + (this.state.scrolled ? "auto" : "none") +
+        ";transform:translateY(" + (this.state.scrolled ? "0" : "10px") + ")",
+      detail: this.state.detailKey ? DETAILS[this.state.detailKey] : null,
+      openBank: () => this.setState({ detailKey: "bank" }),
+      openCancer: () => this.setState({ detailKey: "cancer" }),
+      openJobmate: () => this.setState({ detailKey: "jobmate" }),
+      openMobile: () => this.setState({ detailKey: "mobile" }),
+      closeDetail: () => this.setState({ detailKey: null }),
+      stop: (e) => e.stopPropagation()
+    };
+  }
+}
+</script>
+</body>
+</html>
